@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhaj Bin Mohammed</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink: #0E1016;
+    --ink-2: #14171F;
+    --paper: #EDEAE2;
+    --paper-dim: #A9A9A3;
+    --gold: #E3AE58;
+    --plum: #8B7AA8;
+    --line: rgba(237,234,226,0.14);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Work Sans', sans-serif;
+    height: 100%;
+    overflow-x: hidden;
+  }
+
+  .glow{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(600px circle at var(--x,50%) var(--y,30%),
+                rgba(227,174,88,0.10), transparent 60%);
+    transition: background 0.3s ease;
+    z-index: 0;
+  }
+
+  .grain{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main{
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8vh 6vw;
+    text-align: center;
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: rise 0.9s ease forwards 0.1s;
+  }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 8vw, 5.4rem);
+    line-height: 1.02;
+    margin: 0 0 1.4rem 0;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: rise 1s ease forwards 0.25s;
+  }
+
+  h1 em{
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .tagline{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--paper-dim);
+    max-width: 30ch;
+    margin-bottom: 2.6rem;
+    opacity: 0;
+    animation: rise 1s ease forwards 0.4s;
+  }
+
+  .bio{
+    max-width: 46ch;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: rgba(237,234,226,0.86);
+    font-weight: 300;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: rise 1s ease forwards 0.55s;
+  }
+
+  .links{
+    display: flex;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: rise 1s ease forwards 0.7s;
+  }
+
+  .links a{
+    position: relative;
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    padding-bottom: 6px;
+  }
+
+  .links a::after{
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: var(--line);
+  }
+
+  .links a::before{
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 1px;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.35s ease;
+  }
+
+  .links a:hover::before{ width: 100%; }
+  .links a:hover{ color: var(--gold); }
+
+  footer{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem 0 2.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: rgba(169,169,163,0.5);
+  }
+
+  @keyframes rise{
+    from{ opacity: 0; transform: translateY(14px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow, h1, .tagline, .bio, .links{ animation: none !important; opacity: 1 !important; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="glow" id="glow"></div>
+<div class="grain"></div>
+
+<main>
+  <p class="eyebrow">Software Developer & also a Student</p>
+  <h1><em>Minhaj Bin Mohammed</em></h1>
+  <p class="tagline">Based in Malappuram, OR — building quiet, useful things.</p>
+  <p class="bio">
+    I design digital products by day and build websites by hand on weekends.
+    I care about the small details most people never notice, but always feel.
+    Currently exploring how physical craft and software design can borrow
+    from each other.Iam working in Catering Management since 2024.Now Iam a 
+    Captain.
+  </p>
+  <div class="links">
+    <a href="mailto:minhajmonu34@gmail.com">Email</a>
+    <a href="https://wa.me/+919447276034" target="_blank" rel="noopener">Whatsapp</a>
+    <a href="https://www.instagram.com/minhaaa_jj" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</main>
+
+<footer>© 2026 MINHAJ — MADE WITH POWER</footer>
+
+<script>
+  const glow = document.getElementById('glow');
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth) * 100;
+    const y = (e.clientY / window.innerHeight) * 100;
+    glow.style.setProperty('--x', x + '%');
+    glow.style.setProperty('--y', y + '%');
+  });
+</script>
+
+</body>
+</html>
